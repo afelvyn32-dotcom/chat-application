@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Dependencies
 node_modules/
 npm-debug.log*
@@ -30,3 +31,9 @@ build/
 # Testing
 coverage/
 .nyc_output/
+=======
+node_modules/
+.env
+.DS_Store
+*.log
+>>>>>>> fb08db3 (backend)

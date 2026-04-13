@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // Common utility functions
 
 export const formatDate = (date) => {
@@ -23,3 +24,25 @@ export const isTokenValid = () => {
     return false;
   }
 };
+=======
+// Backend utility functions
+
+const errorHandler = (error) => {
+  const message = error.response?.data?.message || error.message || 'An error occurred';
+  console.error('Error:', message);
+  return message;
+};
+
+const asyncHandler = (fn) => (req, res, next) => {
+  Promise.resolve(fn(req, res, next)).catch(next);
+};
+
+const generateToken = (userId) => {
+  const jwt = require('jsonwebtoken');
+  return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
+    expiresIn: process.env.JWT_EXPIRE || '7d',
+  });
+};
+
+module.exports = { errorHandler, asyncHandler, generateToken };
+>>>>>>> fb08db3 (backend)

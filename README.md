@@ -1,10 +1,17 @@
+<<<<<<< HEAD
 # Frontend - ChatGPT Application
 
 React application built with Vite for the ChatGPT-like application.
+=======
+# Backend - ChatGPT Application
+
+Express.js server for the ChatGPT-like application with MongoDB integration.
+>>>>>>> fb08db3 (backend)
 
 ## Structure
 
 ```
+<<<<<<< HEAD
 frontend/src/
 ├── components/
 │   ├── Auth/              # Login/Register components
@@ -25,13 +32,35 @@ frontend/src/
 ├── App.css                # App styles
 ├── main.jsx               # React entry point
 └── index.css              # Global styles
+=======
+backend/src/
+├── config/
+│   └── db.js              # MongoDB connection configuration
+├── controllers/           # Request handlers (to be implemented)
+├── middleware/
+│   └── auth.js            # JWT authentication middleware
+├── models/
+│   ├── User.js            # User schema with password hashing
+│   └── Conversation.js    # Conversation and messages schema
+├── routes/
+│   ├── authRoutes.js      # Authentication endpoints
+│   └── chatRoutes.js      # Chat endpoints
+├── utils/
+│   ├── helpers.js         # Utility functions
+│   └── openaiClient.js    # OpenAI API client
+└── server.js              # Express server entry point
+>>>>>>> fb08db3 (backend)
 ```
 
 ## Setup
 
 ```bash
 npm install
+<<<<<<< HEAD
 npm run dev  # Start Vite dev server on http://localhost:5173
+=======
+npm run dev  # Start with nodemon for development
+>>>>>>> fb08db3 (backend)
 ```
 
 ## Environment Variables
@@ -39,6 +68,7 @@ npm run dev  # Start Vite dev server on http://localhost:5173
 See `.env.example` for all required variables.
 
 Key variables:
+<<<<<<< HEAD
 - `VITE_API_URL` - Backend API URL (default: http://localhost:5000/api)
 - `VITE_ENV` - Environment (development/production)
 
@@ -128,3 +158,52 @@ const MyComponent = () => {
 - Firefox (latest)
 - Safari (latest)
 - Edge (latest)
+=======
+- `PORT` - Server port (default: 5000)
+- `MONGODB_URI` - MongoDB connection string
+- `JWT_SECRET` - Secret for JWT signing
+- `OPENAI_API_KEY` - OpenAI API key
+
+## API Endpoints
+
+### Authentication
+- `POST /api/auth/register` - Register user
+- `POST /api/auth/login` - Login user
+- `GET /api/auth/me` - Get current user (protected)
+
+### Chat
+- `GET /api/chat/conversations` - Get user conversations (protected)
+- `POST /api/chat/send` - Send message (protected)
+- `DELETE /api/chat/conversations/:id` - Delete conversation (protected)
+
+## Implementation TODO
+
+- [ ] Implement user registration with validation
+- [ ] Implement user login with JWT token
+- [ ] Implement conversation creation
+- [ ] Implement message sending and AI response
+- [ ] Add request validation
+- [ ] Add error handling and logging
+- [ ] Add unit tests
+- [ ] Add API documentation
+
+## Dependencies
+
+- **express** - Web framework
+- **mongoose** - MongoDB ODM
+- **bcryptjs** - Password hashing
+- **jsonwebtoken** - JWT tokens
+- **dotenv** - Environment variables
+- **cors** - CORS middleware
+- **openai** - OpenAI API
+- **express-async-handler** - Async error handling
+- **nodemon** - Dev auto-reload
+
+## Security Notes
+
+- Passwords are hashed with bcryptjs (10 rounds)
+- JWT tokens are used for authentication
+- Protected routes require valid JWT token
+- CORS is configured for frontend origin
+- Input validation should be added (express-validator)
+>>>>>>> fb08db3 (backend)
